@@ -1,5 +1,7 @@
 # Overseas expo booth 3D configurator and live BOM quoter
 
+Live interactive WebGL application: [https://zzgtylor.github.io/pascal-expo-booth-bom/](https://zzgtylor.github.io/pascal-expo-booth-bom/) | [English UI (?lang=en)](https://zzgtylor.github.io/pascal-expo-booth-bom/?lang=en) | [Pascal Max Native 3D Cloud Viewer](https://editor.pascal.app/s/pvg_Qk5WAiGFgoNPri128ntZ0dyPahV55X_27ZY4TQQffWs)
+
 This web application configures international trade-show exhibition stands in 3D, computes deterministic geometric bills of materials, and prints A4 turnkey proposal sheets in under ten minutes.
 
 ![Intersolar Munich 54 sqm peninsula stand reference](public/renders/booth-6x9-intersolar.jpg)
