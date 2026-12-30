@@ -263,4 +263,26 @@ describe('ISO/IEC 18004 Offline QR Matrix & SVG Generator', () => {
     expect(svg.viewBoxSize).toBe(n + 4)
     expect(svg.pathData.startsWith('M')).toBe(true)
   })
+
+  it('encodes 24-char Chinese brand names and 36-char Chinese taglines into a valid QR matrix without throwing', () => {
+    const cjkCfg = {
+      ...createDefaultBoothConfig('9x12'),
+      brandName: '远景智慧液冷储能科技股份有限公司全球展台旗舰中心',
+      tagline: '面向欧洲与北美市场的全栈光储充数字孪生与微电网人工智能控制系统',
+    }
+    const shareUrl = encodeConfigToShareUrl(cjkCfg, 'zh')
+    expect(shareUrl.length).toBeGreaterThan(300)
+
+    const matrix = generateQrMatrix(shareUrl)
+    const n = matrix.length
+    expect(n).toBeGreaterThan(57)
+    assertFinderPatternAt(matrix, 0, 0)
+    assertFinderPatternAt(matrix, 0, n - 7)
+    assertFinderPatternAt(matrix, n - 7, 0)
+    expect(matrix[n - 8][8]).toBe(true)
+
+    const roundTrip = parseConfigFromSearchParams(shareUrl.slice(shareUrl.indexOf('?')))
+    expect(roundTrip.config.brandName).toBe(cjkCfg.brandName.slice(0, 24))
+    expect(roundTrip.config.tagline).toBe(cjkCfg.tagline.slice(0, 36))
+  })
 })

@@ -110,6 +110,106 @@ const QR_LEVEL_L_VERSIONS: QrVersionSpec[] = [
     group2DataCodewords: 69,
     alignmentCoords: [6, 28, 50],
   },
+  {
+    version: 11,
+    totalDataCodewords: 324,
+    ecCodewordsPerBlock: 20,
+    group1Blocks: 4,
+    group1DataCodewords: 81,
+    group2Blocks: 0,
+    group2DataCodewords: 0,
+    alignmentCoords: [6, 30, 54],
+  },
+  {
+    version: 12,
+    totalDataCodewords: 370,
+    ecCodewordsPerBlock: 24,
+    group1Blocks: 2,
+    group1DataCodewords: 92,
+    group2Blocks: 2,
+    group2DataCodewords: 93,
+    alignmentCoords: [6, 32, 58],
+  },
+  {
+    version: 13,
+    totalDataCodewords: 428,
+    ecCodewordsPerBlock: 26,
+    group1Blocks: 4,
+    group1DataCodewords: 107,
+    group2Blocks: 0,
+    group2DataCodewords: 0,
+    alignmentCoords: [6, 34, 62],
+  },
+  {
+    version: 14,
+    totalDataCodewords: 461,
+    ecCodewordsPerBlock: 30,
+    group1Blocks: 3,
+    group1DataCodewords: 115,
+    group2Blocks: 1,
+    group2DataCodewords: 116,
+    alignmentCoords: [6, 26, 46, 66],
+  },
+  {
+    version: 15,
+    totalDataCodewords: 523,
+    ecCodewordsPerBlock: 22,
+    group1Blocks: 5,
+    group1DataCodewords: 87,
+    group2Blocks: 1,
+    group2DataCodewords: 88,
+    alignmentCoords: [6, 26, 48, 70],
+  },
+  {
+    version: 16,
+    totalDataCodewords: 589,
+    ecCodewordsPerBlock: 24,
+    group1Blocks: 5,
+    group1DataCodewords: 98,
+    group2Blocks: 1,
+    group2DataCodewords: 99,
+    alignmentCoords: [6, 26, 50, 74],
+  },
+  {
+    version: 17,
+    totalDataCodewords: 647,
+    ecCodewordsPerBlock: 28,
+    group1Blocks: 1,
+    group1DataCodewords: 107,
+    group2Blocks: 5,
+    group2DataCodewords: 108,
+    alignmentCoords: [6, 30, 54, 78],
+  },
+  {
+    version: 18,
+    totalDataCodewords: 721,
+    ecCodewordsPerBlock: 30,
+    group1Blocks: 5,
+    group1DataCodewords: 120,
+    group2Blocks: 1,
+    group2DataCodewords: 121,
+    alignmentCoords: [6, 30, 56, 82],
+  },
+  {
+    version: 19,
+    totalDataCodewords: 795,
+    ecCodewordsPerBlock: 28,
+    group1Blocks: 3,
+    group1DataCodewords: 113,
+    group2Blocks: 4,
+    group2DataCodewords: 114,
+    alignmentCoords: [6, 30, 58, 86],
+  },
+  {
+    version: 20,
+    totalDataCodewords: 861,
+    ecCodewordsPerBlock: 28,
+    group1Blocks: 3,
+    group1DataCodewords: 107,
+    group2Blocks: 5,
+    group2DataCodewords: 108,
+    alignmentCoords: [6, 34, 62, 90],
+  },
 ]
 
 const GF_EXP = new Uint8Array(512)
@@ -176,7 +276,7 @@ function selectVersionForPayload(byteLength: number): QrVersionSpec {
       return spec
     }
   }
-  throw new Error(`QR payload of ${byteLength} bytes exceeds Version 10 Level L capacity (271 bytes)`)
+  throw new Error(`QR payload of ${byteLength} bytes exceeds Version 20 Level L capacity (858 bytes)`)
 }
 
 function encodeDataCodewords(payload: Uint8Array, spec: QrVersionSpec): Uint8Array {
@@ -259,7 +359,12 @@ function buildInterleavedBitStream(dataCodewords: Uint8Array, spec: QrVersionSpe
       streamBits.push((byte >>> b) & 1)
     }
   }
-  const remainderBits = spec.version >= 2 && spec.version <= 6 ? 7 : 0
+  const remainderBits =
+    spec.version >= 2 && spec.version <= 6
+      ? 7
+      : spec.version >= 14 && spec.version <= 20
+        ? 3
+        : 0
   for (let r = 0; r < remainderBits; r++) {
     streamBits.push(0)
   }

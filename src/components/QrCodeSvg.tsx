@@ -15,7 +15,12 @@ export function QrCodeSvg({
   className = '',
 }: QrCodeSvgProps) {
   const { viewBoxSize, pathData, moduleCount } = useMemo(() => {
-    const matrix = generateQrMatrix(url)
+    let matrix: boolean[][]
+    try {
+      matrix = generateQrMatrix(url)
+    } catch {
+      matrix = generateQrMatrix(url.split('?')[0] || 'https://zzgtylor.github.io/pascal-expo-booth-bom/')
+    }
     const svg = buildQrSvgPathData(matrix, 4)
     return {
       viewBoxSize: svg.viewBoxSize,
