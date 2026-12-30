@@ -1,0 +1,52 @@
+{
+  "projectId": "pascal-expo-booth-bom",
+  "generator": "@pascal-app/cli v1.1.6 MCP stdio JSON-RPC 2.0",
+  "generatedAtIso": "2026-12-30T02:23:22.096Z",
+  "totalToolCalls": 90,
+  "booths": [
+    {
+      "key": "3x3",
+      "title": "3m x 3m Shell-Scheme Inline Booth (9 sqm)",
+      "widthM": 3,
+      "depthM": 3,
+      "areaSqm": 9,
+      "openSides": 1,
+      "file": "booth-3x3.json",
+      "nodeCount": 13,
+      "collisionsCount": 0
+    },
+    {
+      "key": "6x6",
+      "title": "6m x 6m Corner Peninsula Booth (36 sqm)",
+      "widthM": 6,
+      "depthM": 6,
+      "areaSqm": 36,
+      "openSides": 2,
+      "file": "booth-6x6.json",
+      "nodeCount": 16,
+      "collisionsCount": 0
+    },
+    {
+      "key": "6x9",
+      "title": "6m x 9m Three-Side Open Peninsula Booth (54 sqm)",
+      "widthM": 9,
+      "depthM": 6,
+      "areaSqm": 54,
+      "openSides": 3,
+      "file": "booth-6x9.json",
+      "nodeCount": 18,
+      "collisionsCount": 0
+    },
+    {
+      "key": "9x12",
+      "title": "9m x 12m Flagship Island Pavilion (108 sqm)",
+      "widthM": 12,
+      "depthM": 9,
+      "areaSqm": 108,
+      "openSides": 4,
+      "file": "booth-9x12.json",
+      "nodeCount": 22,
+      "collisionsCount": 0
+    }
+  ]
+}
